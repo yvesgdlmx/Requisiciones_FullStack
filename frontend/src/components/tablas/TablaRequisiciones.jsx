@@ -162,6 +162,15 @@ const TablaRequisiciones = ({
           <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wide text-[#64748B]">
             <tr>
               <th className="px-6 py-4 text-left font-semibold">Folio</th>
+              {mostrarColumnasAdmin && (
+                <th
+                  className="w-px px-3 py-4 text-left font-semibold"
+                  title="Número de orden de compra"
+                  aria-label="Número de orden de compra"
+                >
+                  OC
+                </th>
+              )}
               <th className="px-6 py-4 text-left font-semibold">Fecha</th>
               <th className="px-6 py-4 text-left font-semibold">Solicitante</th>
               <th className="px-6 py-4 text-left font-semibold">Área</th>
@@ -187,9 +196,6 @@ const TablaRequisiciones = ({
               >
                 <td className="px-6 py-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DBEAFE] text-[#2563EB]">
-                      <FiFileText className="h-5 w-5" />
-                    </div>
                     <div className="flex items-center gap-2">
                       {mostrarNotificacion &&
                         esRequisicionInactiva(item.fechaCambioStatus, item.status) && (
@@ -207,6 +213,19 @@ const TablaRequisiciones = ({
                     </div>
                   </div>
                 </td>
+
+                {mostrarColumnasAdmin && (
+                  <td className="w-px px-3 py-5">
+                    <span
+                      className={`block max-w-28 truncate ${
+                        item.numeroOrdenCompra?.toString().trim() ? "" : "italic text-[#64748B]"
+                      }`}
+                      title={item.numeroOrdenCompra?.toString().trim() || "Sin orden de compra"}
+                    >
+                      {item.numeroOrdenCompra?.toString().trim() || "Sin OC"}
+                    </span>
+                  </td>
+                )}
 
                 <td className="px-6 py-5">
                   <p className="font-medium text-[#334155]">{formatDate(item.fechaOriginal)}</p>
@@ -258,8 +277,8 @@ const TablaRequisiciones = ({
                   className="px-6 py-12 text-center text-[#64748B]"
                   colSpan={
                     mostrarAcciones
-                      ? mostrarColumnasAdmin ? 10 : 8
-                      : mostrarColumnasAdmin ? 9 : 7
+                      ? mostrarColumnasAdmin ? 11 : 8
+                      : mostrarColumnasAdmin ? 10 : 7
                   }
                 >
                   No se encontraron registros.
